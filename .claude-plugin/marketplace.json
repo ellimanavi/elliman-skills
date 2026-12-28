@@ -1,0 +1,12 @@
+{
+  "name": "elliman-skills",
+  "description": "Claude skills for Douglas Elliman editors",
+  "owner": { "name": "Douglas Elliman Marketing" },
+  "plugins": [
+    {
+      "name": "elliman-article-builder",
+      "source": "./plugins/elliman-article-builder",
+      "description": "Turn a design, PDF, link or idea into a page for elliman.com"
+    }
+  ]
+}
