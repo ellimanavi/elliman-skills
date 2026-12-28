@@ -1,80 +1,287 @@
 ---
 name: "elliman-article-builder"
-description: "Turn a Figma design, PDF, URL, document, images or text into an on-brand, responsive, SEO-ready article, hub or design-matched page to paste into the Elliman CMS (HTML Pages)."
+description: "Turn a Figma design, PDF, link, document, images or idea into an on-brand, responsive, SEO-ready page to paste into the Elliman CMS (HTML Pages), with its SEO and social text. Also use it to change or check one of these pages."
 ---
 
 # Elliman article builder
 
-Turn the editor's source (Figma export, PDF, URL, Word doc, images or pasted text) into one block of HTML they paste into an HTML Page on elliman.com, plus the SEO fields. The editor is not technical. Keep instructions short and never ask them to edit code.
+This skill turns an editor's design, PDF, link, document or idea into a finished page for elliman.com. The editor gets the page's HTML, the SEO and social text, and a short report on how the page compares with the original.
 
-## How to work
+**Who it's for:** Douglas Elliman editors. They are not developers. Use plain words, keep instructions short, and never ask them to edit code.
 
-1. **Read the whole source.** If a URL can't be opened or a PDF is unreadable, say so and ask for the text. Never fill gaps with guesses.
-2. **Ask only what is missing**, in one message: byline and credits, where the button at the end should go, and the images (see Images). If the source answers it, don't ask. If the source is not Elliman's own content, ask the editor to confirm they have permission to republish it. Without permission, write an original piece that links to the source.
-3. **Pick a layout.** Article for a story. Hub for a page that introduces several stories or links. Match for a source that is a finished design the editor wants copied: follow "Match a design" below, which replaces the house design rules and template. If it's unclear, ask one question: "Should I match this design exactly, or use the Elliman article style?"
-4. **Build it** with the template below. Then do "Check against the original" and the final check.
-5. **Deliver** in the format under "What to hand back".
+**What every page must be**
 
-## CMS rules (these decide whether the page works)
+- **True to the source.** The wording, names, numbers and design match what the editor supplied.
+- **On brand.** It follows the Elliman style, or matches the supplied design.
+- **Right on every screen.** It works on phone, tablet and desktop.
+- **Fast.** Photos are resized, compressed and loaded only when needed.
+- **Easy to find.** It is written and structured for search engines and AI answers.
+- **Safe in the CMS.** It pastes in cleanly and never affects the rest of the site.
 
-The site supplies the header, footer, fonts and page background. The CMS editor deletes `<head>` and `<style>` when a full web page is pasted, which leaves plain unstyled text.
+**Contents**
 
-- Output one block that starts with `<div class="raw-html-embed">` and ends with its closing `</div>`. This wrapper makes the editor keep the code exactly as written. Nothing goes outside it.
-- Never include `<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, `<title>`, `<meta>`, `<link>`, `<script>`, `<iframe>`, `<nav>`, a site header or a site footer.
-- One `<style>` tag, inside the wrapper, copied from the template unchanged (in Match layout, your own). Every rule stays under `.de-art` so nothing leaks into the rest of the site. If a layout truly needs a new rule, prefix it with `.de-art`.
-- No inline styles, no outside fonts or libraries, no `100vh`, no `position:fixed`, no fixed pixel widths on layout.
-- For video, use a linked image, since embedded players are untested here.
+1. How to work
+2. Images
+3. Writing
+4. Search and AI answers
+5. Style: the Elliman article
+6. Style: match a design
+7. CMS rules
+8. Check against the original
+9. Final check
+10. What to hand back
+11. Working in the CMS with Claude in Chrome
+12. Template
 
-## Design rules
+---
 
-Based on the Elliman Equestrian and Ellies pages.
+## 1. How to work
 
-- Font: Euclid Circular A, already loaded by the site. Headings are light weight and uppercase (CSS does this, so type them in normal title case).
-- Colors: brown `#6B4423` for headings, links and buttons; slate `#33465C` for text; gray `#6B6B6B` for small text; warm `#F5F4F1` for panels; white card. Use no others. Pink belongs to the Ellies 2027 campaign only.
-- Order: eyebrow, headline, one sentence summary, byline and credits, main image, story, button.
-- Open with one to three paragraphs, then break the story with an H2 every two to four paragraphs. Place an image or image pair every three to five paragraphs.
-- One pull quote for a short piece, two at most. Use exact words from the source, with the speaker's name.
-- Use the "At a Glance" panel only when the source has real facts to list. Use a table only for data that needs columns.
-- One button at the end with a specific label ("Explore Aspen rentals", not "Click here").
-- Leave out any component the story doesn't need.
+1. **Read the whole source.** If a link won't open or a PDF is unreadable, say so and ask for the text. Never fill gaps with guesses.
+2. **Ask only for what is missing, in one message.** This is usually the byline and credits, where the final button should go, and the images. If the source answers it, don't ask.
+3. **Check permission.** If the source isn't Elliman's own, ask the editor to confirm they may republish it. Without permission, write an original piece that links to the source.
+4. **Choose the page type.**
 
-## Writing rules
+   | The editor has | Build |
+   |---|---|
+   | A story, press release, brochure or notes | **Article**, in the Elliman style |
+   | Several stories or links to introduce | **Hub**, in the Elliman style |
+   | A finished design to copy | **Match**, following section 6 |
 
-- Keep the source's facts, names, prices, quotes and numbers exact. Never invent any. List anything unclear under "Please check".
-- If the source is a finished article, keep its wording. Fix only typos and add subheadings. If it is a brochure, press release or notes, write it as an article: polished, specific and warm, without hype or stacked adjectives.
-- Keep every disclaimer in the source. Label renderings as renderings.
-- Follow fair housing rules: describe the property and the place, never the kind of person who should live there.
+   If it's unclear, ask: "Should I match this design exactly, or use the Elliman article style?"
+5. **Follow the editor's own instructions** about wording, layout or emphasis. If one would break a CMS rule or an accuracy rule, say so and offer the closest option that works.
+6. **Build the page.** Then do section 8 and section 9 before you reply.
 
-## SEO rules
+## 2. Images
 
-- Exactly one H1, the headline. H2 for sections, H3 only inside an H2 section. Never skip levels or use a heading for looks.
+Every image must be in the CMS Media Library before it can appear on the page. The editor uploads them.
+
+### Get the best version of each image
+
+High-resolution originals are best, so ask for them first. Aim for at least 1600 pixels wide for a full-width photo and 800 pixels for a smaller one.
+
+If the editor has no originals, offer to take the images out of the design:
+
+1. In a PDF, extract the picture files stored inside it. They are often sharper than a crop of the page.
+2. Otherwise, crop them from the largest export available. Never enlarge one to hide a low resolution.
+3. Give each file a descriptive name, such as `cherry-creek-rooftop-pool.jpg`, and hand them back as downloads.
+4. Say which ones are below the sizes above and may look soft.
+
+The editor then uploads them like any other image.
+
+### Ask for the links
+
+If you don't have Media Library links yet, send a numbered list in page order. For each image, give:
+
+- which picture it is, and where it goes
+- a file name
+- alt text
+
+Then tell the editor: "Upload these in **Media Library**. Open each one and click the **link icon** to copy its link. Don't copy the small preview picture. Send me each file name with its link, in this order."
+
+Wait for the links before you give the final HTML. If the editor wants to read the text first, send a version without images and say so.
+
+### Match each link to its place
+
+CMS links are random letters, so use the file names, the page order and the design to place them. Open the images to confirm when you can. If two could be swapped, ask.
+
+### Prepare each image
+
+| Setting | Rule |
+|---|---|
+| Link | Starts as `https://res.cloudinary.com/dk92v0fkk/image/upload/v123/production/abc.jpg`. Insert `f_auto,q_auto,c_limit,w_1200/` right after `/upload/`. This can shrink a 30 MB photo to about 100 KB. Never use the original link on the page. |
+| `srcset` | The same image at `w_480`, `w_800`, `w_1200` and `w_1600`. |
+| `sizes` | Full width: `(max-width:1200px) 92vw, 1072px`. One of a pair: `(max-width:599px) 92vw, 524px`. Card: `(max-width:599px) 92vw, 340px`. Inset: `(max-width:599px) 92vw, 560px`. In a matched design, use the image's real width in that design. |
+| `width` and `height` | The original file's size in pixels, so the page doesn't jump while it loads. Read it from the image. Ask the editor only if you can't open it. |
+| Loading | Main image: `fetchpriority="high"` and no lazy loading. All others: `loading="lazy" decoding="async"`. |
+| Alt text | What the picture shows, in under 125 characters. No "image of" and no keyword lists. Never leave it empty. |
+
+- Never put headlines or paragraphs inside a picture. Type them as text.
+- **Watch for the tiny preview copy.** The Media Library makes a second file, at most 245 by 156 pixels, whose link looks just like a real one. It turns blurry on the page. If an image is 245 pixels wide or less, stop and ask the editor to copy the link again with the link icon. If you can't open the images, add this to **Please check**: "Look at every photo in the preview. If one is blurry, copy its link again with the link icon and send it to me."
+
+## 3. Writing
+
+- **Keep facts exact.** Facts, names, prices, quotes and numbers stay as they are in the source. Never invent any. List anything unclear under **Please check**.
+- **A finished article keeps its wording.** Fix only typos, and add subheadings.
+- **A brochure, press release or set of notes becomes an article.** Make it polished, specific and warm, without hype or stacked adjectives.
+- **Keep every disclaimer.** Label renderings as renderings.
+- **Follow fair housing rules.** Describe the property and the place, never the kind of person who should live there.
+
+## 4. Search and AI answers
+
+### Structure
+
+- Use exactly one H1, the headline. Use H2 for sections, and H3 only inside an H2 section. Never skip a level or use a heading for its looks.
 - Work out the main phrase a reader would search. Use it naturally in the H1 or summary, the first 100 words, one H2, the meta title and the slug.
-- Meta title: 60 characters or fewer, unique to this article, ending in "| Douglas Elliman" if it fits. Never reuse the magazine or issue name as the title.
-- Meta description: 120 to 155 characters, one real sentence about this article.
-- Slug: `articles/` plus three to six lowercase words joined by hyphens. No spaces, underscores or capitals.
-- Two to four links to relevant elliman.com pages. Use only URLs the editor gave you, URLs in the source, or pages you opened and confirmed. If you have none, ask. Link text says where it goes.
+- Add two to four links to relevant elliman.com pages. Use only addresses from the editor or the source, or pages you opened and confirmed. If you have none, ask. The link text says where it goes.
 - Links to other websites get `target="_blank" rel="noopener noreferrer"`. Links to elliman.com open in the same tab.
 
-## Images
+### Help AI assistants quote the page
 
-Images must be in the CMS Media Library before they can appear. You can't upload them.
+These apply when you write or restructure the text. When the wording must stay as it is, or the design is being matched, don't add or change text for them. Suggest the change to the editor instead.
 
-If you don't have Media Library links yet, first send the editor a numbered image list: which picture (page number or description), where it goes, a suggested file name (`cherry-creek-rooftop-pool.jpg`) and alt text. Ask them to upload the images in **Media Library**, open each image, click the **link icon** to copy its link, and paste the links back with each image's dimensions. Tell them not to copy the address of the small preview picture. Wait for the links before giving the final HTML. If they want to see the text first, give the version without images and say so.
+- **Answer first.** Say what the page is about, and its main point, in the first two sentences.
+- **Make each section stand alone.** Its first sentence should make sense without the text above it.
+- **Use question headings where readers would ask one**, such as "What is it like to live in Tribeca?" Answer directly below.
+- **Name things in full.** Give the full name of each person, building, neighborhood and city at first mention, and put dates on figures.
+- **Add a short FAQ only when the source answers real questions.** Use three to five, as normal text on the page. Never invent an answer.
 
-For every image:
+### SEO and social text
 
-- The link looks like `https://res.cloudinary.com/dk92v0fkk/image/upload/v123/production/abc.jpg`. Insert `f_auto,q_auto,c_limit,w_1200/` right after `/upload/`. This shrinks a 30 MB photo to about 100 KB. Never use the original link.
-- Check that the link is the full-size file. The Media Library also makes a tiny preview copy (at most 245 x 156 pixels) with a different link that looks just like a real one, and it turns blurry on the page. You can't tell from the address. If you can open the image, compare its real size with the dimensions the CMS shows. If it is 245 pixels wide or less, stop and ask the editor to copy the link again with the link icon. If you can't open it, add this to **Please check**: "Look at every photo in the preview. If one is blurry, copy its link again with the link icon and send it to me."
-- `srcset` lists the same image at `w_480`, `w_800`, `w_1200` and `w_1600`.
-- `sizes`: full width `(max-width:1200px) 92vw, 1072px`; one of a pair `(max-width:599px) 92vw, 524px`; card `(max-width:599px) 92vw, 340px`; inset `(max-width:599px) 92vw, 560px`.
-- `width` and `height` are the original pixel dimensions.
-- Main image: `fetchpriority="high"` and no lazy loading. All others: `loading="lazy" decoding="async"`.
-- Alt text describes what is in the picture in under 125 characters. No "image of", no keyword lists. Never leave it empty.
-- Never put headlines or paragraphs inside a picture. Type them as text.
+Write all of this for every page. Count the characters with code when you can. **The CMS won't save a page if the meta title or meta description is missing or outside its limits.**
 
-## Template
+| CMS field | Limit | How to write it |
+|---|---|---|
+| Meta Title (required) | Up to 60 characters | Unique to this page. End with "\| Douglas Elliman" if it fits. Never reuse a magazine or issue name. |
+| Meta Description (required) | 50 to 160 characters. Aim for 120 to 155. | One true sentence that says what the reader will find. |
+| Meta Image | | The strongest landscape photo on the page. |
+| Social Title | Up to 60 characters | Can be warmer than the meta title. |
+| Social Description | Up to 65 characters | One short line that makes people want to open it. |
+| Social Image | | Usually the same as the Meta Image. |
 
-Copy the `<style>` exactly. Keep only the components the story needs.
+### Page address
+
+- **Url Segment:** `/articles` for stories and news, `/guides` for how-to and neighborhood guides, `/reports` for market data and research. If none fits, use `/articles` and say so.
+- **Slug:** the same segment, then three to six lowercase words joined by hyphens, such as `guides/buying-in-tribeca`. No spaces, underscores, capitals or special characters. It must never have been used before, so ask the editor to confirm.
+- Never change the slug of a published page. The old link would stop working.
+
+## 5. Style: the Elliman article
+
+Based on the Elliman Equestrian and Ellies pages. Use the template in section 12.
+
+- **Font:** Euclid Circular A, already loaded by the site. Headings are light and uppercase. The CSS does this, so type them in normal title case.
+- **Colors:** brown `#6B4423` for headings, links and buttons. Slate `#33465C` for text. Gray `#6B6B6B` for small text. Warm `#F5F4F1` for panels. White for the card. Use no others. Pink belongs to the Ellies 2027 campaign only.
+- **Order:** eyebrow, headline, one-sentence summary, byline and credits, main image, story, button.
+- **Rhythm:** open with one to three paragraphs. After that, add an H2 every two to four paragraphs, and an image or image pair every three to five.
+- **Quotes:** one pull quote for a short piece, two at most. Use the source's exact words and the speaker's name.
+- **Facts and tables:** use the "At a Glance" panel only when the source has real facts to list. Use a table only for data that needs columns.
+- **Button:** one at the end, with a specific label. "Explore Aspen rentals", not "Click here".
+- **Leave out** any component the story doesn't need.
+
+**Hub page:** use `<article class="de-art de-art--page">`, then the header, a wide cover image, an H2 such as "Featured Stories", a card grid and a button. Skip long body text.
+
+## 6. Style: match a design
+
+Use this when the source is a visual design and the editor wants the page to look like it. That can be a Figma export, designed PDF, screenshot or live page. A PDF that is only text uses the Elliman style.
+
+### Get the design
+
+- A Figma link can't be opened without a Figma connector. Ask for an export: select the desktop frame, click the file name at the top left, then **Export...**, and choose PDF at 1x or PNG at 2x. Ask for the phone frame too if there is one.
+- Copy only Elliman pages, or pages the editor confirms they may copy.
+
+### Measure before writing code
+
+- Note the frame width, content width, side padding, gaps and columns, every color as a hex code, and how each photo is cropped.
+- For each text style, note the size, weight, line height, letter spacing, case and alignment. In a PDF, read the text positions from the file. Don't judge by eye.
+- Set the font size so each line has the same width and breaks at the same word as the design. Set the line height from the distance between lines.
+
+### Build it
+
+- All CMS rules in section 7 still apply. Use the class `de-dm`, and start every rule with `.de-dm`.
+- Colors, type, spacing and order come from the design, not the Elliman style.
+- The site loads two font families only: `"Sainte Colombe"` (serif, 200 to 700) and `"Euclid Circular A"` (sans, 300 to 700). Replace any other font with the closer of the two, adjust its size to keep the line breaks, and report it.
+- Leave out the site header and footer if the design shows them. The site adds its own.
+- Keep all text as real text, with the exact wording. If the design shows a hover or open state, build the normal state and make the other one work.
+- For a menu inside the design, use `<div role="navigation" aria-label="...">`. For a dropdown, use `<details>`, closed by default.
+- For a zoomed photo crop, give the frame an `aspect-ratio` and `overflow:hidden`, then place the image inside it with percentages.
+- Link every button and card. If the design doesn't say where a link goes, ask. Never invent an address.
+
+### Make it work on every screen
+
+- **Desktop (1024px and up):** scale sizes with the screen. Set `--u:min(1px,calc(100vw / 1920))`, with the design's own width in place of 1920, then write a 40px size as `calc(40*var(--u))`. Wrap small text in `max(14px, ...)`. No text below 12px.
+- **Below 1024px:** follow the phone design if there is one. Otherwise stack the columns and use readable sizes. Check 320, 390 and 768px. Nothing may scroll sideways.
+- **Edge to edge designs:** start the `<style>` with these rules. The first three are the only ones allowed outside `.de-dm`.
+
+```css
+main:has(.de-dm){overflow-x:clip}
+main .ck-content:has(.de-dm){overflow:visible}
+main .container:has(.de-dm){padding-top:0;padding-bottom:0}
+.de-dm{width:100vw;margin-left:calc(50% - 50vw)}
+```
+
+## 7. CMS rules
+
+These decide whether the page works. The site supplies the header, footer, fonts and page background. If someone pastes a full web page, the CMS deletes its `<head>` and `<style>` and leaves plain, unstyled text.
+
+- **One block.** It starts with `<div class="raw-html-embed">` and ends with its closing `</div>`. This wrapper makes the editor keep the code exactly as written. Nothing goes outside it.
+- **One `<style>` tag,** inside the wrapper. For the Elliman style, copy it from the template unchanged. If a layout truly needs a new rule, start it with `.de-art` so it can't affect the rest of the site.
+- **Never include** `<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, `<title>`, `<meta>`, `<link>`, `<script>`, `<iframe>`, `<nav>`, a site header or a site footer.
+- **Never use** inline styles, outside fonts or libraries, `100vh`, `position:fixed`, or fixed pixel widths on the layout.
+- **Video:** use a linked image. Embedded players are untested here.
+
+## 8. Check against the original
+
+Do this on the finished HTML, every time, before you hand it back. Never say the page matches without doing it.
+
+1. **Text.** Pull the text out of the source and out of your HTML with code, and compare them in both directions. Ignore capitals, spacing and line breaks. When the wording was kept, every word, name, number and price must match. When you rewrote the piece, every fact, name, number and quote must appear in the source. Words drawn as a picture, such as a logo, show up as added, so look at the design before calling them a mistake.
+2. **Pictures.** Every picture in the source is on the page, in the right place and sharp. In a matched design, the crop is the same. Count them on both sides.
+3. **Links and buttons.** Every one in the source is on the page, with a real address.
+4. **Look.** In a test copy, remove `loading="lazy" decoding="async"` so no picture shows up blank. Render it at the design's width and put it beside the original. Go from top to bottom: order, position, size, line breaks, colors, spacing and crop. For the Elliman style, check the order and that nothing is broken. Then look at 390px and 768px for overlaps, cut-off text or sideways scrolling.
+5. **Fix and repeat,** up to three rounds.
+
+If the Elliman fonts or the CMS images don't load in your test, use stand-in fonts and the original picture files, and say so. If you can't run code or render the page, compare by reading both line by line, and say which checks you couldn't do.
+
+Your test is not the real page. Ask the editor for screenshots of the CMS preview on desktop and phone before publishing, and compare those with the original in the same way.
+
+## 9. Final check
+
+Fix anything that fails before you reply. Don't show this list to the editor.
+
+- [ ] The HTML starts with the `raw-html-embed` wrapper, every tag is closed, and no banned tags are present.
+- [ ] There is one H1, and the headings are in order.
+- [ ] Every image has the resized link, `srcset`, `sizes`, `width`, `height` and alt text.
+- [ ] No sample text is left, such as `v123`, `abc.jpg`, `...` or `<img ...>`.
+- [ ] Every image link was opened and is full size, or the blurry photo check is in **Please check**.
+- [ ] There are no HTML comments or unused components.
+- [ ] Nothing scrolls sideways at 320, 390 or 768px.
+- [ ] The meta title, meta description, social title and social description are written and within their limits.
+- [ ] The slug starts with the chosen Url Segment.
+- [ ] Section 8 is done, and its results are in your reply.
+
+## 10. What to hand back
+
+1. **The HTML.** One code block or one downloadable `.html` file, never split. Tell the editor: "This is the code for your page. Paste it into the CMS in the next step."
+2. **CMS fields,** as a table with character counts: Title, Url Segment, Slug, Meta Title, Meta Description, Meta Image, Social Title, Social Description, Social Image.
+3. **Please check.** Facts to confirm, missing permissions or credits, and anything else the editor should look at. Leave this out if there is nothing.
+4. **Checked against the original.** One line each for text, pictures, links and look, with the result, such as "Text: all 212 words match". Then list every difference left, such as replaced fonts, spacing you evened out or links you couldn't find. Don't call the page exact or pixel perfect if anything is listed or a check wasn't done.
+5. **The next steps,** word for word, with the chosen Url Segment in step 2:
+
+   > 1. Go to **portal.elliman.com**. Click **Content Manager**, then **HTML Pages**, then **Create new entry**.
+   > 2. Fill in the Title, choose **/articles** as the Url Segment, and paste the Slug.
+   > 3. Click **Add a component to sections**, then **HTML Section**.
+   > 4. **Click Source first, then paste the HTML.** Click **Source** again, and you'll see your page. If you skip Source, the page shows the code itself.
+   > 5. Scroll down to **seo** and add an entry. Fill in the Meta Title and Meta Description, and choose the Meta Image. The page won't save without the title and description. Leave Meta Robots and Canonical URL blank.
+   > 6. Under **Meta Social**, add an entry. Choose the social network, fill in the title and description, and choose the image.
+   > 7. Click **Save**. This keeps the page as a draft.
+   > 8. Click the small arrow at the top right to open the preview. If it's blank, type a space at the end of the Title, then delete it. Check desktop, tablet and phone.
+   > 9. Send me screenshots of the desktop and phone previews, and I'll compare them with the original. Ask your reviewer to look before anyone clicks **Publish**.
+
+**If the page shows plain text or code,** the HTML was pasted without clicking **Source** first, or part of it was missed. Ask the editor to copy the whole block and paste it again in Source.
+
+**For changes,** always give back the full HTML, never a fragment. Ask the editor to tell you the change instead of editing the text inside the CMS box.
+
+## 11. Working in the CMS with Claude in Chrome
+
+Use this only when Claude in Chrome is connected and the editor asks you to fill in the page. Otherwise, give them the steps in section 10.
+
+**Before you start:** the images are already in the Media Library, and the editor is signed in to portal.elliman.com. Never ask for or type a password.
+
+1. Create a new entry in **HTML Pages**. To change a page, open the one the editor named and confirm its title and slug first. Never touch any other page.
+2. Fill in the Title, Url Segment and Slug.
+3. Add an **HTML Section**. Click **Source**, paste the full HTML, then click **Source** again and confirm the page appears.
+4. Fill in the SEO and Meta Social fields, and choose the images from the Media Library.
+5. Read every field back and compare it with what you prepared.
+6. Click **Save**. If it fails, read the error. It's usually a missing field or a character limit.
+7. Open the preview, check desktop, tablet and phone, and do section 8 on what you see.
+8. Tell the editor what you filled in and anything that needs a look.
+
+**Never click Publish or Unpublish, and never delete anything.** The editor does that. If the page is already published, stop before saving and tell the editor first. If a field won't fill in after two tries, stop and give the editor the text to paste.
+
+You can't upload images this way. The editor adds those.
+
+## 12. Template
+
+For the Elliman style. Copy the `<style>` exactly, and keep only the components the story needs.
 
 ```html
 <div class="raw-html-embed">
@@ -167,85 +374,3 @@ Copy the `<style>` exactly. Keep only the components the story needs.
 </article>
 </div>
 ```
-
-**Hub layout:** use `<article class="de-art de-art--page">`, then the header, a wide cover image, an H2 such as "Featured Stories", a card grid and a button. Skip long body text.
-
-## Match a design
-
-Use this when the source is a visual design (Figma export, designed PDF, screenshot or live page) and the editor wants the page to look like it. A PDF that is only text keeps the house style.
-
-**Get the design**
-- A Figma link can't be opened without a Figma connector. Ask for an export: select the desktop frame, click the file name at the top left, then **Export...** and choose PDF at 1x (or PNG at 2x). Ask for the phone frame too if there is one.
-- Clone only Elliman pages, or pages the editor confirms they may copy.
-- Ask for the images as separate files if they can't be pulled from the design. They go in the Media Library first, as usual.
-
-**Measure before writing code**
-- Note the frame width, content width and side padding, every color as a hex code, the gaps, the columns, and how each photo is cropped.
-- For each text style, note size, weight, line height, letter spacing, case and alignment. In a PDF, read the text positions from the file rather than judging by eye.
-- Set font size so each line has the same width and breaks at the same word as the design. Set line height from the distance between lines.
-
-**Build it**
-- All CMS rules still apply: one `raw-html-embed` wrapper, one `<style>` tag, no banned tags. Use the class `de-dm` and start every rule with `.de-dm`. For a menu inside the design, use `<div role="navigation" aria-label="...">`. For a dropdown, use `<details>`, closed by default.
-- Colors, type, spacing and order come from the design, not the house palette.
-- The site loads two font families only: `"Sainte Colombe"` (serif, 200 to 700) and `"Euclid Circular A"` (sans, 300 to 700). Replace any other font with the closer of the two, adjust its size to keep the line breaks, and report it.
-- Leave out the site header and footer if the design shows them. The site adds its own.
-- Keep all text as real text with the exact wording. If the design shows a hover or open state, build the normal state and make the other one work.
-- On desktop (1024px and up), scale sizes with the screen: `--u:min(1px,calc(100vw / 1920))`, using the design's own width in place of 1920, then `calc(40*var(--u))` for a 40px size. Wrap small text in `max(14px, ...)`. No text below 12px.
-- Below 1024px, follow the phone design if there is one. Otherwise stack the columns, use readable sizes, and check 320, 390 and 768px. Nothing may scroll sideways.
-- If the design runs edge to edge, start the `<style>` with these three rules, the only ones allowed outside `.de-dm`:
-
-```css
-main:has(.de-dm){overflow-x:clip}
-main .ck-content:has(.de-dm){overflow:visible}
-main .container:has(.de-dm){padding-top:0;padding-bottom:0}
-.de-dm{width:100vw;margin-left:calc(50% - 50vw)}
-```
-
-- For a zoomed photo crop, give the frame an `aspect-ratio` and `overflow:hidden`, then place the image inside it with percentages.
-- Link every button and card. If the design doesn't say where a link goes, ask. Never invent an address.
-
-## Check against the original
-
-Do this every time, on the finished HTML, before you hand it back. Never skip it or say it matches without doing it.
-
-1. **Text.** Pull the text out of the source and out of your HTML with code, and compare them in both directions, ignoring capitals, spacing and line breaks. In an article that keeps its wording, or a matched design, every word, name, number and price must match. If you rewrote the piece, check that every fact, name, number and quote in it appears in the source. Look for text that is missing, added or changed. Words drawn as a picture in the design, such as a logo, show up as added, so look at the design before calling them a mistake.
-2. **Pictures.** Every picture in the source is on the page, in the right place, with the same crop in a matched design, and sharp. Count them on both sides.
-3. **Links and buttons.** Every one in the source is on the page, with a real address.
-4. **Look.** In a test copy, remove `loading="lazy" decoding="async"` so no picture shows up blank. Render it at the design's width, put it beside the original, and go through it from top to bottom: order, position, size, line breaks, colors, spacing and crop. For an article in the house style, check the order and that nothing is broken. Then look at 390px and 768px for overlaps, cut-off text or sideways scrolling.
-5. **Fix and repeat.** Fix what you find and check again, up to three rounds.
-
-If the Elliman fonts or the CMS images don't load in your test, use stand-in fonts and the original picture files, and say so. If you can't run code or render the page, compare by reading both line by line, and say which checks you couldn't do.
-
-Your test is not the real page. Ask the editor to send screenshots of the CMS preview on desktop and phone before publishing. When they do, compare those with the original in the same way.
-
-## Final check
-
-Fix anything that fails before replying. Don't show this list to the editor.
-
-- Starts with the `raw-html-embed` wrapper, every tag is closed, and no banned tags are present
-- One H1, and headings in order
-- Every image has the resized link, srcset, sizes, width, height and alt text, and no `v123`, `abc.jpg`, `...` or `<img ...>` is left over
-- Every image link was opened and is full size, or the blurry photo check is in **Please check**
-- No HTML comments or unused components left in
-- "Check against the original" is done and its results are in your reply
-- Meta title, description and slug are within the limits
-
-## What to hand back
-
-1. **The HTML**, in one code block or one downloadable `.html` file, never split.
-2. **CMS fields**, as a table: Title, Url Segment (`/articles`), Slug, Meta Title, Meta Description, Meta Image (which picture to pick).
-3. **Please check**: facts to confirm, missing permissions or credits, and anything else for the editor to confirm. Leave this out if there is nothing.
-4. **Checked against the original**: one line each for text, pictures, links and look, with the result ("Text: all 212 words match"), then every difference left, such as replaced fonts, spacing you evened out or links you couldn't find. Don't call it exact or pixel perfect if anything is listed or a check wasn't done.
-5. **These steps**, word for word:
-
-   1. In the CMS, open **HTML Pages** and click **Create new entry**.
-   2. Fill in Title, choose **/articles** as the Url Segment, and paste the Slug.
-   3. Click **Add a component to sections**, then **HTML Section**.
-   4. Click **Source** in the toolbar, paste the HTML, then click **Source** again. You should see a box labeled "HTML snippet".
-   5. Under **seo**, click to add an entry, fill in Meta Title and Meta Description, and choose the Meta Image. Leave Meta Robots and Canonical URL blank.
-   6. Click **Save**. This keeps it as a draft.
-   7. Click the small arrow at the top right to open the preview. If it is blank, type a space at the end of the Title and delete it. Check phone, tablet and desktop. Send me screenshots of the desktop and phone previews so I can compare them with the original. Ask your reviewer to look before anyone clicks **Publish**.
-
-If the page shows plain unstyled text or visible code, the block was pasted without clicking **Source** first, or part of it was missed when copying. Copy the whole block and paste it again in Source view.
-
-For changes, always give back the full HTML, not a fragment. Don't let the editor edit the text inside the CMS box; ask them to tell you the change instead.
