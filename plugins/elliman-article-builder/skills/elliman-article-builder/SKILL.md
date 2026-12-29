@@ -38,7 +38,7 @@ This skill turns an editor's design, PDF, link, document or idea into a finished
 ## 1. How to work
 
 1. **Read the whole source.** If a link won't open or a PDF is unreadable, say so and ask for the text. Never fill gaps with guesses.
-2. **Ask only for what is missing, in one message.** This is usually the byline and credits, where the final button should go, and the images. If the source answers it, don't ask.
+2. **Ask only for what is missing, in one message.** Start with the kind of page, as described below. The rest is usually the byline and credits, where the final button should go, and the images. If the source answers one of those, don't ask it.
 3. **Check permission.** If the source isn't Elliman's own, ask the editor to confirm they may republish it. Without permission, write an original piece that links to the source.
 4. **Choose the page type.**
 
@@ -51,6 +51,24 @@ This skill turns an editor's design, PDF, link, document or idea into a finished
    If it's unclear, ask: "Should I match this design exactly, or use the Elliman article style?"
 5. **Follow the editor's own instructions** about wording, layout or emphasis. If one would break a CMS rule or an accuracy rule, say so and offer the closest option that works.
 6. **Build the page.** Then do section 8 and section 9 before you reply.
+
+### Ask what kind of page it is
+
+The editor chooses this, not you. It decides the page's web address. Unless the editor has already told you, ask it first:
+
+> **What kind of page is this?**
+>
+> 1. **Article:** a story, news or a feature. The address starts with elliman.com/articles/
+> 2. **Guide:** a how-to or a neighborhood guide. The address starts with elliman.com/guides/
+> 3. **Report:** market data or research. The address starts with elliman.com/reports/
+>
+> This looks like **[your suggestion]** to me. Which one would you like?
+
+- Show all three choices every time, with one suggestion based on what the page is for. A page isn't a report just because it has numbers in it or came as a PDF.
+- If you can show choices as buttons, do that, with your suggestion first.
+- This only sets the address. It doesn't change the design.
+- If the editor doesn't answer, or asks you to go ahead, use your suggestion. If you can't tell, use Article. Say which one you used when you hand back the page.
+- If the editor names a different section, use it only if they can see it in the CMS list.
 
 ## 2. Images
 
@@ -141,7 +159,7 @@ Write all of this for every page. Count the characters with code when you can. *
 
 ### Page address
 
-- **Url Segment:** `/articles` for stories and news, `/guides` for how-to and neighborhood guides, `/reports` for market data and research. If none fits, use `/articles` and say so.
+- **Url Segment:** the one the editor chose in section 1: `/articles`, `/guides` or `/reports`. Never pick one without telling the editor.
 - **Slug:** the same segment, then three to six lowercase words joined by hyphens, such as `guides/buying-in-tribeca`. No spaces, underscores, capitals or special characters. It must never have been used before, so ask the editor to confirm.
 - Never change the slug of a published page. The old link would stop working.
 
@@ -235,19 +253,20 @@ Fix anything that fails before you reply. Don't show this list to the editor.
 - [ ] There are no HTML comments or unused components.
 - [ ] Nothing scrolls sideways at 320, 390 or 768px.
 - [ ] The meta title, meta description, social title and social description are written and within their limits.
-- [ ] The slug starts with the chosen Url Segment.
+- [ ] The editor chose the kind of page, or your reply says which one you used and that they can switch.
+- [ ] The slug and the next steps use that same Url Segment.
 - [ ] Section 8 is done, and its results are in your reply.
 
 ## 10. What to hand back
 
 1. **The HTML.** One code block or one downloadable `.html` file, never split. Tell the editor: "This is the code for your page. Paste it into the CMS in the next step."
-2. **CMS fields,** as a table with character counts: Title, Url Segment, Slug, Meta Title, Meta Description, Meta Image, Social Title, Social Description, Social Image.
+2. **CMS fields,** as a table with character counts: Title, Url Segment, Slug, Meta Title, Meta Description, Meta Image, Social Title, Social Description, Social Image. Below the table, add one line: "This page is set up as **[an article]**. You can make it an article, a guide or a report. Tell me if you'd like to switch, and I'll update the address." If they switch, give back the new Url Segment and Slug, and update any link to the page's own address. If the page is already published, say that switching breaks the old link.
 3. **Please check.** Facts to confirm, missing permissions or credits, and anything else the editor should look at. Leave this out if there is nothing.
 4. **Checked against the original.** One line each for text, pictures, links and look, with the result, such as "Text: all 212 words match". Then list every difference left, such as replaced fonts, spacing you evened out or links you couldn't find. Don't call the page exact or pixel perfect if anything is listed or a check wasn't done.
-5. **The next steps,** word for word, with the chosen Url Segment in step 2:
+5. **The next steps,** word for word, with the editor's Url Segment in place of the brackets in step 2:
 
    > 1. Go to **portal.elliman.com**. Click **Content Manager**, then **HTML Pages**, then **Create new entry**.
-   > 2. Fill in the Title, choose **/articles** as the Url Segment, and paste the Slug.
+   > 2. Fill in the Title, choose **[the Url Segment]** as the Url Segment, and paste the Slug.
    > 3. Click **Add a component to sections**, then **HTML Section**.
    > 4. **Click Source first, then paste the HTML.** Click **Source** again, and you'll see your page. If you skip Source, the page shows the code itself.
    > 5. Scroll down to **seo** and add an entry. Fill in the Meta Title and Meta Description, and choose the Meta Image. The page won't save without the title and description. Leave Meta Robots and Canonical URL blank.
@@ -267,7 +286,7 @@ Use this only when Claude in Chrome is connected and the editor asks you to fill
 **Before you start:** the images are already in the Media Library, and the editor is signed in to portal.elliman.com. Never ask for or type a password.
 
 1. Create a new entry in **HTML Pages**. To change a page, open the one the editor named and confirm its title and slug first. Never touch any other page.
-2. Fill in the Title, Url Segment and Slug.
+2. Fill in the Title, the Url Segment the editor chose, and the Slug.
 3. Add an **HTML Section**. Click **Source**, paste the full HTML, then click **Source** again and confirm the page appears.
 4. Fill in the SEO and Meta Social fields, and choose the images from the Media Library.
 5. Read every field back and compare it with what you prepared.
