@@ -4,6 +4,11 @@ Skills that help Douglas Elliman editors publish on elliman.com with Claude.
 
 A skill is a set of instructions in plain English, like one long prompt. You install it once, and Claude follows it whenever you choose it.
 
+## Watch and read
+
+- [Training video](https://github.com/ellimanavi/elliman-skills/raw/main/training/elliman-page-builder-video.mp4) (7 minutes; downloads to your computer)
+- [Step-by-step PDF guide](https://github.com/ellimanavi/elliman-skills/blob/main/training/elliman-page-builder-guide.pdf)
+
 ## Elliman article builder
 
 Turns a design, PDF, link or idea into a finished page for elliman.com. You get:
