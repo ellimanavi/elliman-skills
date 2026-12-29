@@ -41,7 +41,7 @@ You're adding a "skill" to Claude. A skill is a set of saved instructions, so Cl
 
 1. **Add your photos.** Go to portal.elliman.com, open the **Media Library** and upload them. Copy the link to each photo, in the order they appear on the page.
 2. **Open a new chat in Claude.** Type **/** and pick **elliman-article-builder**. Do this for every new page.
-3. **Share your design.** Attach it, paste your photo links, and tell Claude anything else you'd like.
+3. **Share your design.** Attach it, paste your photo links, and tell Claude anything else you'd like. Claude will ask if your page is an **article**, a **guide** or a **report**.
 4. **Copy what Claude gives you.** It will look like code. You don't need to read it or change it.
 5. **Paste it into your page.** In portal.elliman.com, click **Source**, paste, then click **Source** again to see your page.
 6. **Fill in Meta Title and Meta Description.** This is the text people see on Google. Claude writes both for you. The page won't save without them.
