@@ -1,6 +1,6 @@
 {
   "name": "elliman-article-builder",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Turn a design, PDF, link or idea into a page for elliman.com",
   "author": { "name": "Douglas Elliman Marketing" }
 }
