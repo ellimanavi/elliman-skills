@@ -1,3 +1,9 @@
+
+
+https://github.com/user-attachments/assets/ce71ad7c-b9b9-423a-9abf-9dcab18b1396
+
+
+
 # Elliman skills for Claude
 
 Skills that help Douglas Elliman editors publish on elliman.com with Claude.
